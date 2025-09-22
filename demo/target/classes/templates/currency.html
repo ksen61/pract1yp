@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Конвертер валют</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #654321;
+        }
+        a {
+            display: block;
+            margin-top: 15px;
+            color: #8B4513;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            color: #654321;
+            text-decoration: underline;
+        }
+        .error {
+            color: red;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Конвертер валют</h1>
+    <form th:action="@{/currency}" method="post">
+        <input type="number" step="any" name="amount" placeholder="Сумма" required min="0">
+        <select name="fromCurrency" required>
+            <option value="USD">USD — Доллар</option>
+            <option value="EUR">EUR — Евро</option>
+            <option value="RUB">RUB — Рубль</option>
+        </select>
+        <select name="toCurrency" required>
+            <option value="USD">USD — Доллар</option>
+            <option value="EUR">EUR — Евро</option>
+            <option value="RUB">RUB — Рубль</option>
+        </select>
+        <button type="submit">Конвертировать</button>
+    </form>
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+    <a th:href="@{/}">← На главную</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 400px; text-align: center; }
+        h1 { margin-bottom: 20px; color: #333; }
+        .result { font-size: 22px; margin: 20px 0; padding: 15px; background: #e9ecef; border-radius: 8px; }
+        .btn { display: inline-block; margin: 10px; padding: 10px 20px; background: #007bff; color: white; border-radius: 6px; text-decoration: none; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Результат вычисления</h1>
+    <div class="result">
+        <span th:text="${num1}"></span>
+        <span th:text="${operation}"></span>
+        <span th:text="${num2}"></span>
+
+        =
+        <strong th:text="${result}"></strong>
+    </div>
+    <a th:href="@{/calculator}" class="btn">Новый расчет</a>
+    <a th:href="@{/}" class="btn">Главная</a>
+</div>
+</body>
+</html>

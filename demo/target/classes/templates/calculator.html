@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+    h1 { margin-bottom: 20px; color: #333; }
+    input, select, button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; }
+    button { background: #007bff; color: white; border: none; cursor: pointer; transition: 0.3s; }
+    button:hover { background: #0056b3; }
+    a { display: block; margin-top: 15px; color: #007bff; text-decoration: none; }
+    .error {
+        color: #dc3545;
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        padding: 10px;
+        border-radius: 6px;
+        margin: 10px 0;
+        display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>Калькулятор</h1>
+
+  <div th:if="${error}" class="error" th:text="${error}" style="display: block;"></div>
+
+  <form th:action="@{/calculator}" method="post">
+    <input type="number" step="any" name="num1" placeholder="Первое число" required th:value="${num1 != null ? num1 : ''}">
+    <input type="number" step="any" name="num2" placeholder="Второе число" required th:value="${num2 != null ? num2 : ''}">
+
+    <select name="operation" required>
+      <option value="add" th:selected="${operation == 'add'}">Сложение</option>
+      <option value="subtract" th:selected="${operation == 'subtract'}">Вычитание</option>
+      <option value="multiply" th:selected="${operation == 'multiply'}">Умножение</option>
+      <option value="divide" th:selected="${operation == 'divide'}">Деление</option>
+    </select>
+
+    <button type="submit">Вычислить</button>
+  </form>
+  <a th:href="@{/}">← На главную</a>
+</div>
+</body>
+</html>

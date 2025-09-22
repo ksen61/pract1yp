@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Главная</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+    h1 { margin-bottom: 30px; color: #333; }
+    .btn-calculator {
+        display: inline-block;
+        margin: 10px;
+        padding: 12px 25px;
+        background: #007bff;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+    .btn-currency {
+        display: inline-block;
+        margin: 10px;
+        padding: 12px 25px;
+        background: #8B4513;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+    .btn-calculator:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .btn-currency:hover {
+        background: #654321;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>Добро пожаловать!</h1>
+  <a th:href="@{/calculator}" class="btn-calculator">Калькулятор</a>
+  <a th:href="@{/currency}" class="btn-currency">Конвертер валют</a>
+</div>
+</body>
+</html>
